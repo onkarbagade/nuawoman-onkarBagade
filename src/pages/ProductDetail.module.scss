@@ -1,0 +1,513 @@
+@use '../styles/variables' as *;
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 80px 24px;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: $color-text-secondary;
+  margin-bottom: 32px;
+  transition: $transition-fast;
+
+  &:hover {
+    color: white;
+    transform: translateX(-4px);
+  }
+}
+
+.toast {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  padding: 16px 28px;
+  border-radius: $radius-md;
+  color: white;
+  box-shadow: $shadow-xl;
+  z-index: 1000;
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  &.success {
+    background-color: $color-success;
+    box-shadow: 0 8px 30px rgba(16, 185, 129, 0.2);
+  }
+
+  &.error {
+    background-color: $color-danger;
+    box-shadow: 0 8px 30px rgba(239, 68, 68, 0.2);
+  }
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+
+  @media (min-width: $breakpoint-mobile) {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+  }
+}
+
+// Media / Images Section
+.mediaSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  .primaryImageWrapper {
+    background-color: white;
+    border: 1px solid $glass-border;
+    border-radius: $radius-lg;
+    padding: 32px;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    @media (min-width: $breakpoint-mobile) {
+      height: 520px;
+    }
+
+    .primaryImage {
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+      &:hover {
+        transform: scale(1.04);
+      }
+    }
+  }
+
+  .thumbnails {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+
+    @media (max-width: $breakpoint-mobile) {
+      flex-wrap: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .thumbnailBtn {
+      width: 80px;
+      height: 90px;
+      padding: 8px;
+      background-color: white;
+      border: 2px solid transparent;
+      border-radius: $radius-md;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: $transition-fast;
+
+      &:hover {
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      &.active {
+        border-color: $color-accent;
+        box-shadow: 0 4px 10px rgba($color-accent, 0.2);
+      }
+
+      img {
+        max-height: 100%;
+        object-fit: contain;
+      }
+    }
+  }
+}
+
+// Info / Actions Section
+.infoSection {
+  display: flex;
+  flex-direction: column;
+
+  .brand {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $color-accent;
+    margin-bottom: 12px;
+  }
+
+  .title {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: $color-text-primary;
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    font-size: 0.85rem;
+    color: $color-text-secondary;
+
+    .stars {
+      color: $color-accent-light;
+      display: flex;
+      gap: 2px;
+    }
+
+    .count {
+      color: $color-text-muted;
+    }
+  }
+
+  .priceContainer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 1.6rem;
+    margin-bottom: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid $glass-border;
+
+    .price {
+      font-weight: 700;
+      color: $color-text-primary;
+    }
+
+    .originalPrice {
+      font-size: 1.2rem;
+      color: $color-text-muted;
+      text-decoration: line-through;
+    }
+
+    .discountBadge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: rgba($color-danger, 0.1);
+      color: $color-danger;
+      padding: 6px 12px;
+      border-radius: $radius-sm;
+      border: 1px solid rgba($color-danger, 0.2);
+      text-transform: uppercase;
+    }
+  }
+
+  .swatchGroup {
+    margin-bottom: 28px;
+
+    .label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: $color-text-secondary;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+
+      .selectedValue {
+        font-weight: 500;
+        color: $color-text-primary;
+        text-transform: none;
+      }
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  }
+
+  .colorSwatch {
+    width: 38px;
+    height: 38px;
+    border-radius: $radius-full;
+    border: 2px solid transparent;
+    padding: 3px;
+    transition: $transition-smooth;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.05);
+
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    &.active {
+      border-color: $color-accent;
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba($color-accent, 0.25);
+    }
+
+    .innerDot {
+      width: 100%;
+      height: 100%;
+      border-radius: $radius-full;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  .sizeSwatch {
+    min-width: 54px;
+    height: 44px;
+    padding: 0 16px;
+    background-color: $color-bg-secondary;
+    border: 1px solid $glass-border;
+    border-radius: $radius-md;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $color-text-primary;
+    transition: $transition-fast;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    &:hover:not(.soldOut) {
+      border-color: rgba(0, 0, 0, 0.15);
+      background-color: $color-bg-tertiary;
+    }
+
+    &.active {
+      background-color: $color-primary;
+      color: white;
+      border-color: $color-primary;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    &.lowStock:not(.active) {
+      border-color: rgba($color-accent, 0.4);
+      color: $color-accent;
+    }
+
+    &.soldOut {
+      background-color: rgba(0, 0, 0, 0.02);
+      color: $color-text-muted;
+      border-color: rgba(0, 0, 0, 0.04);
+      cursor: not-allowed;
+
+      &::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 1px;
+        background-color: $color-text-muted;
+        transform: rotate(-20deg);
+      }
+    }
+  }
+
+  .stockAlert {
+    font-size: 0.8rem;
+    margin-bottom: 28px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+
+    &.available {
+      color: $color-success;
+    }
+    &.lowStock {
+      color: $color-accent-light;
+    }
+    &.soldOut {
+      color: $color-danger;
+    }
+  }
+
+  .qtySection {
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    .qtyLabel {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: $color-text-secondary;
+      letter-spacing: 0.05em;
+    }
+
+    .qtyControl {
+      display: flex;
+      align-items: center;
+      border: 1px solid $glass-border;
+      background-color: $color-bg-secondary;
+      border-radius: $radius-md;
+      overflow: hidden;
+
+      .qtyBtn {
+        padding: 10px 16px;
+        background-color: transparent;
+        color: $color-text-secondary;
+        font-weight: 600;
+        transition: $transition-fast;
+
+        &:disabled {
+          color: $color-text-muted;
+          cursor: not-allowed;
+        }
+
+        &:hover:not(:disabled) {
+          background-color: $color-bg-tertiary;
+          color: $color-text-primary;
+        }
+      }
+
+      .qtyVal {
+        padding: 0 16px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: $color-text-primary;
+      }
+    }
+  }
+
+  .addToCartBtn {
+    width: 100%;
+    background-color: $color-primary;
+    color: white;
+    padding: 18px;
+    border-radius: $radius-md;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: $transition-smooth;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px solid transparent;
+
+    &:disabled {
+      background-color: rgba(0, 0, 0, 0.02);
+      color: $color-text-muted;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      cursor: not-allowed;
+    }
+
+    &:hover:not(:disabled) {
+      background-color: transparent;
+      color: $color-primary;
+      border-color: $color-primary;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.1);
+    }
+
+    .spinner {
+      animation: spin 0.8s linear infinite;
+      border: 2px solid rgba(0, 0, 0, 0.1);
+      border-radius: 50%;
+      border-top: 2px solid #000;
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .description {
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid $glass-border;
+
+    h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: $color-text-primary;
+      margin-bottom: 16px;
+    }
+
+    p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: $color-text-secondary;
+    }
+  }
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 180px 0;
+  gap: 20px;
+  color: $color-text-secondary;
+
+  .spinner {
+    animation: spin 0.8s linear infinite;
+    border: 3px solid rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    border-top: 3px solid $color-accent;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.errorContainer {
+  text-align: center;
+  padding: 120px 24px;
+  color: $color-danger;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+
+  .backLink {
+    background-color: $color-primary;
+    color: #0a0a0c;
+    padding: 14px 28px;
+    border-radius: $radius-md;
+    font-weight: 600;
+    transition: $transition-fast;
+
+    &:hover {
+      background-color: $color-primary-light;
+      transform: translateY(-1px);
+    }
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
